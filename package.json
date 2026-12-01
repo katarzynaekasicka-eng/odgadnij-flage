@@ -1,0 +1,7 @@
+{
+  "name": "guess-the-flag-pl-en",
+  "version": "2.2.0",
+  "private": true,
+  "scripts": {"test": "node tests/i18n.cjs", "build:web": "python3 scripts/build_web.py"},
+  "devDependencies": {"playwright": "1.62.1"}
+}

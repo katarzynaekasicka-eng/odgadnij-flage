@@ -1,30 +1,46 @@
-# Odgadnij Flagę
+# Odgadnij Flagę / Guess the Flag — PL / EN
 
-Polski quiz z 195 flagami państw. Trzy życia, 20 sekund na pytanie i 3 punkty za poprawną odpowiedź. Jedna zamiana flagi na grę. Wyniki i preferencje zapisują się na urządzeniu.
+Neonowy quiz 195 flag świata z wyborem **Polski / English**, działający offline. Trzy życia, 20 sekund na pytanie, 3 punkty za poprawną odpowiedź i jedna zamiana flagi. Zachowane są dzienne wyzwanie, serie, udostępnianie wyniku i ranking lokalny. Odpowiedzi zawierają wyłącznie nazwy państw.
 
-## Uruchomienie
+## Uruchomienie strony
 
-- **GitHub Pages:** pliki z tej paczki umieść w głównym katalogu repozytorium; Settings → Pages → main → /(root).
-- **Inny hosting:** wgraj zawartość paczki na dowolny hosting statyczny. Nie jest potrzebny build, npm ani serwer aplikacji.
-- **Bez hostingu:** otwórz `index.html` z paczki ZIP w przeglądarce. Ten plik zawiera całą grę i grafikę.
-- **Lokalny serwer:** `python -m http.server 3000`, następnie `http://localhost:3000`.
+GitHub Pages: gałąź `main`, katalog `/(root)`. Wszystkie źródła i grafiki są lokalne. Pierwsze otwarcie strony wymaga pobrania plików; po instalacji service workera oba języki działają offline. APK zawiera je od początku.
 
-## Pliki wymagane na hostingu
+Nie przenoś samego modułowego `index.html` bez plików JS/CSS. Do uruchomienia gry na innym hostingu lub bez serwera użyj **samowystarczalnego ZIP-a z najnowszego wydania**: https://github.com/katarzynaekasicka-eng/odgadnij-flage/releases . Po rozpakowaniu wystarczy otworzyć znajdujący się w nim `index.html`.
 
-`index.html`, `neon.css`, `game.js`, `assets.js`, `flags.js`, `manifest.webmanifest`, `service-worker.js` i `.nojekyll`.
+Lokalnie: `python -m http.server 3000`, następnie `http://localhost:3000`.
 
-`assets.js` i `flags.js` zawierają wszystkie flagi i grafikę startową. Nie ma osobnych katalogów do ręcznego przenoszenia. Wszystkie odnośniki działają również w podkatalogu, np. `/odgadnij-flage/`.
+## Język i dane
 
-## Działanie offline i aktualizacje
+Pierwszy start wybiera polski dla głównego języka urządzenia `pl`, a angielski dla pozostałych. Wybór użytkownika zapisuje się pod `flag-language`. Przełączniki są dostępne również w quizie i oknach dialogowych. Przełączenie zmienia tylko tekst — nie tworzy pytania, nie tasuje odpowiedzi i nie modyfikuje licznika.
 
-Po pierwszym pełnym załadowaniu przez HTTPS service worker zachowuje kompletną grę. Nowa wersja sprawdza HTML w sieci i usuwa stare pamięci podręczne gry. Aktywna rozgrywka nie jest przerywana aktualizacją.
+Dotychczasowe klucze `flag-best`, `flag-board`, `flag-sound`, `flag-motion`, `flag-totals` i `flag-daily` są zachowane. Nicki wpisane przez użytkownika nie są tłumaczone. Nazwy państw są powiązane ze stałymi kodami ISO.
 
-Timer uruchamia się dopiero po wczytaniu flagi, używa rzeczywistego upływu czasu i zatrzymuje się po ukryciu karty lub otwarciu potwierdzenia. Nieudane ładowanie grafiki nie odbiera życia.
+## Źródła i budowanie
 
-## Zasoby i prywatność
+- `index.html`, `neon.css`: interfejs i neonowa oprawa z zachowaniem zmian użytkowniczki.
+- `game.js`: logika quizu, dzienne wyzwanie, udostępnianie i aktualizacja widoków.
+- `i18n.js`: oba słowniki, odmiana liczebników i 195 nazw państw w każdym języku.
+- `translations.json`: czytelna kopia słowników do edycji; po zmianie uruchom `python scripts/sync_i18n.py` i testy. CI sprawdza synchronizację.
+- `assets.js`, `flags.js`: kompletny pakiet flag, grafika startowa PL i beztekstowa ikona dla wersji EN.
+- `scripts/build_web.py`: budowanie pojedynczego HTML-a i ZIP-a offline.
+- `android/`: projekt Android Studio oraz instrukcje podpisania AAB.
 
-Flagi: flagcdn.com, pakiet dołączony lokalnie (bardziej złożone flagi zapisano jako WebP). Grafika startowa pochodzi z dostarczonej paczki. Brak analityki, kont użytkowników i zewnętrznych żądań podczas gry. Ranking jest lokalny. Dane zapisuje przeglądarka, a blokada localStorage nie uniemożliwia rozgrywki.
+`python scripts/build_web.py --output-dir dist` tworzy grę do przeniesienia. GitHub Actions sprawdza tłumaczenia, wykonuje testy przeglądarkowe, buduje APK i niepodpisany AAB oraz publikuje pliki do oceny jako wydanie testowe. Nie publikuje gry w Google Play.
 
-## Paczka do pobrania
+## Testy
 
-`Odgadnij_Flage_NEON.zip` zawiera samowystarczalny `index.html` i instrukcję. Można go otworzyć bezpośrednio w przeglądarce lub wgrać na inny hosting. Repozytorium zawiera uporządkowane źródła i wersję PWA dla GitHub Pages.
+`npm ci`, następnie `npx playwright install chromium` i lokalny serwer na porcie 3000. Polecenia:
+
+```sh
+npm test
+node tests/migration.cjs
+# Po zbudowaniu Androida:
+node tests/native.cjs
+```
+
+Możesz ustawić `GAME_URL` i `CHROMIUM_PATH`. Testy obejmują kompletność słowników, 195 nazw państw, odmianę punktów, stan rundy podczas zmiany języka, ranking, wyzwanie dnia, udostępnianie, działanie offline i migrację starej pamięci podręcznej. Granice weryfikacji są opisane w `android/docs/TESTY.md`.
+
+## Ikona
+
+`icon-512.png` to właściwy plik użytkowniczki: glob, żółty znak zapytania i flagi Francji, Brazylii oraz Niemiec. Ten sam obraz jest używany w Androidzie i materiałach sklepu. Warianty internetowe i bezpieczne marginesy ikony adaptacyjnej są dołączone; nie użyto projektu z pucharem ani polską flagą i koroną.

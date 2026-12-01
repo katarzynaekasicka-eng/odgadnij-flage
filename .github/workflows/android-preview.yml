@@ -1,4 +1,4 @@
-name: Android — APK do testów i projekt Google Play
+name: Android i WWW — Polski / English
 on:
   workflow_dispatch:
   push:
@@ -6,6 +6,15 @@ on:
     paths:
       - 'android/**'
       - 'index.html'
+      - '*.js'
+      - '*.css'
+      - '*.webmanifest'
+      - 'icon-*.png'
+      - 'maskable-512.png'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'package*.json'
+      - 'translations.json'
       - '.github/workflows/android-preview.yml'
 permissions:
   contents: write
@@ -16,37 +25,89 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/flag-game-browsers
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
           cache: gradle
+      - name: Restore test-only signing key
+        uses: actions/cache@v4
+        with:
+          path: android/.local/debug.keystore
+          key: flag-game-debug-preview-${{ runner.os }}-v1
+      - name: Test dependencies
+        run: |
+          python3 scripts/sync_i18n.py --check
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium
+      - name: Browser and legacy-update tests
+        env:
+          GAME_URL: http://127.0.0.1:3000/
+        run: |
+          python3 -m http.server 3000 --bind 127.0.0.1 > "$RUNNER_TEMP/flag-game-server.log" 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node tests/i18n.cjs
+          node tests/migration.cjs
+          node tests/download-cache.cjs
       - name: Android SDK 36
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"'
       - name: Build APK, unsigned AAB and lint
         run: |
           chmod +x android/gradlew
           android/gradlew -p android :app:assembleDebug :app:bundleRelease :app:lintRelease --no-daemon
-      - name: Prepare downloads
+          node tests/native.cjs
+      - name: Prepare bilingual downloads
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Odgadnij-Flage-test.apk
-          cp android/app/build/outputs/bundle/release/app-release.aab dist/Odgadnij-Flage-UNSIGNED.aab
+          python3 scripts/build_web.py --output-dir dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Odgadnij-Flage-PL-EN-test.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab dist/Odgadnij-Flage-PL-EN-UNSIGNED.aab
           python3 android/scripts/package_project.py dist/Android-Google-Play.zip
           cp android/docs/GOOGLE-PLAY.md dist/INSTRUKCJA.md
+          cp android/docs/store-listing-pl.txt dist/Opis-Google-Play-PL.txt
+          cp android/docs/store-listing-en.txt dist/Google-Play-description-EN.txt
+          cp icon-512.png dist/Ikona-Google-Play-512.png
       - uses: actions/upload-artifact@v4
         with:
-          name: Odgadnij-Flage-Android
+          name: Odgadnij-Flage-PL-EN
           path: dist/
           retention-days: 30
-      - name: Test downloads (not a Play Store publication)
+      - name: Downloads for review (no Google Play publication)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "android-test-${{ github.run_number }}" \
             --target "$GITHUB_SHA" --prerelease \
-            --title "Android — wersja testowa ${{ github.run_number }}" \
-            --notes "APK służy do testów na telefonie. AAB jest NIEPODPISANY i wymaga własnego klucza wydawcy przed wgraniem do Google Play. ZIP zawiera kompletny projekt Android Studio. Ta operacja nie publikuje aplikacji w sklepie." \
-            dist/Odgadnij-Flage-test.apk dist/Odgadnij-Flage-UNSIGNED.aab dist/Android-Google-Play.zip dist/INSTRUKCJA.md
+            --title "Odgadnij Flagę / Guess the Flag — Android 1.1.0, PL / EN" \
+            --notes "Dwa języki: Polski i English. APK służy do testów. AAB jest NIEPODPISANY — wymaga własnego klucza wydawcy przed Google Play. ZIP gry działa offline; drugi ZIP zawiera kompletny projekt Android Studio. Ikona pochodzi z pliku użytkowniczki. Nie wykonano testu na fizycznym telefonie. Ta operacja NIE publikuje gry w Google Play." \
+            dist/Odgadnij-Flage-PL-EN-test.apk dist/Odgadnij-Flage-PL-EN-UNSIGNED.aab \
+            dist/Odgadnij_Flage_PL_EN.zip dist/Android-Google-Play.zip dist/INSTRUKCJA.md \
+            dist/Opis-Google-Play-PL.txt dist/Google-Play-description-EN.txt dist/Ikona-Google-Play-512.png
+      - name: Refresh the existing ZIP links without overwriting newer source changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$current" != "$GITHUB_SHA" ]; then
+            echo "Newer source changes exist. Verified downloads remain in this release."
+            exit 0
+          fi
+          cp dist/Odgadnij_Flage_PL_EN.zip Odgadnij_Flage_NEON.zip
+          cp dist/Android-Google-Play.zip Android-Google-Play.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Odgadnij_Flage_NEON.zip Android-Google-Play.zip
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh bilingual downloadable packages"
+          git push origin HEAD:main || echo "Branch advanced; use the verified release downloads."

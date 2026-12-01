@@ -1,0 +1,24 @@
+DRAFT — REVIEW BEFORE PUBLICATION
+
+App name: Guess the Flag
+
+Short description:
+Guess 195 world flags in a neon quiz. English and Polish, online or offline!
+
+Full description:
+How well do you know the flags of the world? Put your knowledge to the test in Guess the Flag, a colourful neon quiz with English and Polish language options.
+
+• Identify 195 country flags.
+• Choose from four country names for each question.
+• You have 20 seconds per question and three lives per game.
+• Earn three points for every correct answer.
+• Swap one flag per game when you need a fresh challenge.
+• Take on the daily challenge and build your daily streak.
+• Save personal bests and a top-ten ranking on your device.
+• Switch languages without restarting your game.
+• Play offline, with no account, ads or in-app purchases.
+
+Keep your streak going and see if you can beat your personal best!
+
+Complete before submitting to Google Play:
+Publisher name and contact email, a public privacy policy, target age groups, content rating, screenshots from the actual Android app, and a 1024 × 500 feature graphic. A 512 × 512 icon is included. This draft is not an approval or a live store listing.

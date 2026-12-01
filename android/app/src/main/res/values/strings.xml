@@ -1,9 +1,9 @@
 <resources>
-    <string name="app_name">Odgadnij Flagę</string>
-    <string name="close_title">Zamknąć grę?</string>
-    <string name="close_message">Możesz wrócić do gry, naciskając „Graj dalej”.</string>
-    <string name="keep_playing">Graj dalej</string>
-    <string name="close_game">Zamknij</string>
-    <string name="load_error">Nie udało się uruchomić gry.</string>
-    <string name="retry">Spróbuj ponownie</string>
+    <string name="app_name">Guess the Flag</string>
+    <string name="close_title">Close the game?</string>
+    <string name="close_message">Your saved scores will stay on this device.</string>
+    <string name="keep_playing">Keep playing</string>
+    <string name="close_game">Close</string>
+    <string name="load_error">The game could not start.</string>
+    <string name="retry">Try again</string>
 </resources>

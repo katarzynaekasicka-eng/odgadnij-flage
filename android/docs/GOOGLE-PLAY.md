@@ -1,12 +1,12 @@
 # Przygotowanie publikacji — Odgadnij Flagę
 
-Projekt używa Android SDK 36 (Android 16), min SDK 26 (Android 8.0), Gradle 8.13, AGP 8.13.2 i JDK 17. Aktualne źródło gry: commit `7e71eb8281f04d027b449b54b2ba289acf3e9715` w repozytorium `katarzynaekasicka-eng/odgadnij-flage`. Zmiany w aplikacji internetowej nie zmieniają automatycznie zainstalowanego APK: po zmianach trzeba wydać kolejną wersję Android.
+Projekt używa Android SDK 36 (Android 16), min SDK 26 (Android 8.0), Gradle 8.13, AGP 8.13.2 i JDK 17. Aktualne źródło gry: commit `a412c03e21868fd205369c61d1b0234b61ee6fb8` w repozytorium `katarzynaekasicka-eng/odgadnij-flage`. Zmiany w aplikacji internetowej nie zmieniają automatycznie zainstalowanego APK: po zmianach trzeba wydać kolejną wersję Android.
 
 ## Tożsamość aplikacji
 
 - Nazwa: **Odgadnij Flagę**
 - Identyfikator: `pl.katarzynaekasicka.odgadnijflage`
-- Pierwsza wersja: `1.0.0` (`versionCode` 1)
+- Wersja PL / EN: `1.1.0` (`versionCode` 2)
 - Pakiet testowy ma sufiks `.debug`, aby nie zastępował aplikacji sklepowej.
 
 Identyfikator jest propozycją na pierwszą publikację. Można go zmienić w `app/build.gradle` przed pierwszym wgraniem do Play Console. Po pierwszej publikacji trzeba używać tego samego identyfikatora i zwiększać `versionCode`.
@@ -46,3 +46,16 @@ Opcjonalna kompilacja w terminalu: skopiuj `keystore.properties.example` do `key
 ## Ważne ograniczenie
 
 Przy wymuszonej przez system likwidacji procesu niezakończona rozgrywka może się zresetować. Zapisane rekordy i ustawienia pozostają na urządzeniu. Odinstalowanie aplikacji usuwa dane lokalne.
+
+
+## Polski / English
+
+Oba języki i wszystkie 195 nazw państw są dołączone do aplikacji. Wybór znajduje się na ekranie startowym, w ustawieniach oraz w quizie i oknach dialogowych. Przełączenie nie zmienia aktywnej rundy. Na Androidzie 13+ natywny język aplikacji jest synchronizowany bez odtwarzania Activity; na starszych wersjach natywne okna korzystają z zapamiętanego wyboru. Nazwa w launcherze na starszym Androidzie może podążać za językiem systemu.
+
+Zachowano identyfikator oraz lokalne dane dotychczasowej gry. Nowa preferencja języka jest niezależna od rekordów i ustawień. Podpis aktualizacji musi być ten sam co podpis wcześniejszego APK. Testowy klucz CI jest przechowywany wyłącznie w cache GitHub Actions, nie w repozytorium ani paczce. Cache może wygasnąć: do długotrwałego wydawania i Google Play używaj własnego trwałego klucza. Dawne testowe APK z kluczem, którego już nie ma, nie mogą być zaktualizowane nowym podpisem bez dodatkowych działań. Nie usuwaj starej aplikacji z ważnymi wynikami przed wykonaniem kopii danych.
+
+## Właściwa ikona i materiały sklepu
+
+Kolorowy wzór pochodzi z `icon-512.png`: glob, żółty znak zapytania i trzy flagi. Android i plik sklepu używają tego samego oryginału; wariant monochromatyczny to uproszczenie dla ikon tematycznych systemu. W katalogu dokumentacji są opisy sklepu oraz szkice polityki prywatności PL i EN. Przed wysłaniem uzupełnij dane wydawcy, kontakt, grupę wiekową, grafikę 1024 × 500 i zrzuty z rzeczywistej aplikacji.
+
+Aplikacja nie została opublikowana w Google Play. Wydania testowe na GitHubie służą wyłącznie do pobrania i oceny.

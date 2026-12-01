@@ -1,18 +1,26 @@
-# Weryfikacja przygotowanej wersji
+# Weryfikacja wersji PL / EN
 
-Źródło gry: `7e71eb8281f04d027b449b54b2ba289acf3e9715`.
+Podstawa aktualizacji: `a412c03e21868fd205369c61d1b0234b61ee6fb8`. Zachowane funkcje z tej wersji: dzienne wyzwanie, udostępnianie wyniku, serie i dopasowanie rozmiaru flagi.
 
-Sprawdzone podczas przygotowania:
+## Wykonane sprawdzenia
 
-- `assembleDebug`, `bundleRelease`, `lintRelease` — kompilacja zakończona sukcesem, brak błędów Lint.
-- Podpis APK debug zweryfikowany przez `apksigner` (schemat v2).
-- Pakiet testowy `.debug`, min SDK 26, target SDK 36.
-- Brak uprawnień INTERNET, lokalizacji, kamery, mikrofonu i współdzielonej pamięci. AndroidX dodaje wyłącznie wewnętrzne uprawnienie odbiornika o ochronie signature.
-- Brak bibliotek natywnych `.so` w APK i AAB.
-- Zasoby gry dołączone do APK/AAB, odpowiedzi bez miniatur flag.
-- Testy JS zapakowanej strony: systemowe Wstecz, potwierdzenie powrotu, anulowanie, komunikat odpowiedzi, poprawne punkty, 30 sekund pauzy po minimalizacji i wznowienie.
-- ZIP projektu sprawdzony pod kątem integralności i braku plików kluczy, haseł oraz konfiguracji lokalnego SDK.
+- Kompletność i zgodność kluczy słowników PL/EN oraz 195 nazw państw w każdym języku.
+- Pierwsze uruchomienie dla `pl-PL`, `en-US` i `de-DE`, ręczny wybór i zapamiętanie języka po odświeżeniu.
+- Zmiana języka podczas pytania, komunikatu odpowiedzi i potwierdzenia. Porównanie całego stanu rundy: kod flagi, kolejność odpowiedzi, wynik, życia, indeks, deadline i pozostały czas nie zmieniają się.
+- Polska i angielska odmiana punktów; fallback na angielski dla brakującego polskiego klucza.
+- Punkty, ochrona przed podwójną odpowiedzią, błędna odpowiedź, timeout, utrata żyć, zamiana flagi, zakończenie, ranking i zabezpieczenie nicków przed HTML.
+- Zgodność dziennego wyzwania między językami, postęp dzienny i przetłumaczone napisy na udostępnianym obrazie wyniku.
+- Szerokości 320, 390, 768 i 1280 px oraz powiększone teksty odpowiedzi.
+- Oba języki offline po instalacji service workera, wczytanie wszystkich flag i brak obrazków przy odpowiedziach.
+- Aktualizacja symulowanej starej instalacji webowej: rekordy, nicki, dźwięk, efekty, wybór języka i dane dziennego wyzwania pozostają bez zmian. Stara pamięć podręczna jest usuwana.
+- Testy zapakowanego HTML-a Androida: preferencja startowa przekazana przez host, komunikaty locale ograniczone do `pl`/`en`, natywne „Wstecz”, pauza 30 sekund, wznowienie i zmiana języka podczas pauzy. Brak zewnętrznych zasobów.
+- Android `assembleDebug`, `bundleRelease`, `lintRelease`: kompilacja oraz kontrola bez błędów.
+- Identyfikator release pozostaje `pl.katarzynaekasicka.odgadnijflage`; wersja 1.1.0, versionCode 2, min SDK 26, target SDK 36.
+- Właściwa kolorowa ikona Androida jest tym samym plikiem PNG co `icon-512.png` w repozytorium. Dodano marginesy adaptacyjne i wariant monochromatyczny.
+- Projekt ZIP nie zawiera kluczy, haseł, ścieżki lokalnego SDK ani pamięci podręcznych.
 
-Nie wykonano jeszcze testu na fizycznym telefonie ani pełnego uruchomienia w emulatorze Android. To kolejny krok przed podpisaniem wersji sklepowej. Test w przeglądarce nie zastępuje testu Android WebView na urządzeniu.
+## Granice weryfikacji
 
-Pozostałe ostrzeżenia Lint dotyczą zgodności atrybutu wstecz z API 33, nowszej dostępnej wersji Gradle i sprawdzania wariantu ikony. Projekt ma osobny wariant ikony monochromatycznej dla API 33+. Nie użyto baseline do ukrywania błędów.
+Nie wykonano testu na fizycznym telefonie ani pełnego uruchomienia w emulatorze Android. Testy JS i kompilacja nie zastępują testu Android WebView i natywnych okien na urządzeniu. Należy sprawdzić tam również rozmiar tekstu, klawiaturę, gest Wstecz, ustawienia języka Androida 13+ i obraz ikony w launcherze.
+
+Migrację danych potwierdzono w przeglądarce i przez zachowanie identyfikatora oraz kluczy danych Androida. Nie deklarujemy przeprowadzenia aktualizacji APK na urządzeniu. Instalacja aktualizacji Androida wymaga tego samego podpisu co wcześniejsza wersja.

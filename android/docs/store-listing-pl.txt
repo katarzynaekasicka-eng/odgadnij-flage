@@ -1,26 +1,24 @@
-MATERIAŁ ROBOCZY DO WERYFIKACJI PRZED PUBLIKACJĄ
+MATERIAŁ ROBOCZY — SPRAWDŹ PRZED PUBLIKACJĄ
 
 Nazwa: Odgadnij Flagę
 
 Krótki opis:
-Rozpoznaj 195 flag świata w neonowym quizie. Graj także bez internetu!
+Rozpoznaj 195 flag świata. Neonowy quiz po polsku i angielsku, także offline!
 
 Pełny opis:
-Jak dobrze znasz flagi państw świata? Sprawdź się w Odgadnij Flagę — quizie po polsku w neonowej oprawie.
+Jak dobrze znasz flagi państw świata? Sprawdź się w Odgadnij Flagę — quizie w neonowej oprawie z wyborem języka polskiego lub angielskiego.
 
-• 195 flag do rozpoznania.
-• Cztery odpowiedzi w każdym pytaniu.
-• 20 sekund na odpowiedź i trzy życia na grę.
-• Trzy punkty za poprawną odpowiedź.
-• Jedna zamiana flagi na rozgrywkę.
-• Rekordy i ranking zapisane na Twoim urządzeniu.
-• Działanie offline, bez konta i reklam.
+• Rozpoznaj 195 flag państw.
+• Wybierz jedną z czterech nazw przy każdym pytaniu.
+• Masz 20 sekund na odpowiedź i trzy życia na grę.
+• Zdobądź trzy punkty za każdą poprawną odpowiedź.
+• Raz na grę zamień flagę, jeśli potrzebujesz innego pytania.
+• Podejmij dzienne wyzwanie i buduj serię kolejnych dni.
+• Zapisuj rekordy i lokalny ranking TOP 10.
+• Zmieniaj język bez resetowania rozpoczętej gry.
+• Graj offline — bez konta, reklam i zakupów w aplikacji.
 
-Wybierz nazwę kraju, utrzymuj serię i spróbuj pobić swój rekord!
+Utrzymaj serię poprawnych odpowiedzi i pobij swój rekord!
 
-Do uzupełnienia w Play Console:
-- e-mail kontaktowy wydawcy;
-- publiczny adres polityki prywatności;
-- grupa wiekowa i klasyfikacja treści;
-- zrzuty z rzeczywistej aplikacji Android;
-- grafika promocyjna 1024 × 500 i ikona sklepu 512 × 512.
+Przed wysłaniem do Google Play uzupełnij:
+Nazwę i e-mail wydawcy, publiczną politykę prywatności, grupy wiekowe, klasyfikację treści, zrzuty z rzeczywistej aplikacji Android i grafikę promocyjną 1024 × 500. Ikona 512 × 512 jest dołączona. Ten dokument nie jest opublikowaną kartą sklepu ani gwarancją akceptacji.

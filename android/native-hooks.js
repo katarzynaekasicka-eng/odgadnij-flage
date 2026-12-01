@@ -1,23 +1,26 @@
-/* Android host lifecycle: evaluated only for the local APK copy. No Java bridge. */
+/* Android host lifecycle and origin-restricted locale messages. */
 (() => {
   let background = false;
   const originalResume = resumeTimer;
   resumeTimer = function () { if (!background) originalResume(); };
+  function notifyLanguage() {
+    if (window.AndroidLocale && typeof window.AndroidLocale.postMessage === 'function') {
+      window.AndroidLocale.postMessage(FlagI18n.language);
+    }
+  }
+  window.addEventListener('flag-language-change', notifyLanguage);
   window.AndroidGame = Object.freeze({
     pause() {
       background = true;
       pauseTimer();
       if (game.audio && game.audio.state === 'running') game.audio.suspend().catch(() => {});
     },
-    resume() {
-      background = false;
-      resumeTimer();
-    },
+    resume() { background = false; resumeTimer(); },
     back() {
       if ($('confirmDialog').open) { cancelConfirmation(); return true; }
       if ($('answerDialog').open) return true;
       if (game.view === 'quiz') {
-        askConfirmation('Wrócić do menu?', 'Bieżący postęp nie zostanie zapisany.', () => {
+        askConfirmation('leaveTitle', 'leaveDetail', () => {
           game.token++; game.phase = 'idle'; showScreen('home'); $('start').focus();
         });
         return true;
@@ -26,4 +29,5 @@
       return false;
     }
   });
+  notifyLanguage();
 })();
