@@ -199,7 +199,7 @@ public final class MainActivity extends ComponentActivity {
         }
         String stored = getSharedPreferences("flag-game-native", MODE_PRIVATE).getString("language", null);
         if ("pl".equals(stored) || "en".equals(stored)) return stored;
-        return supportedLanguage(getResources().getConfiguration().getLocales().get(0).getLanguage());
+        return "en";
     }
 
     private String localString(int resourceId) {
@@ -252,7 +252,7 @@ public final class MainActivity extends ComponentActivity {
             android.app.LocaleManager manager = getSystemService(android.app.LocaleManager.class);
             String next = manager != null && !manager.getApplicationLocales().isEmpty()
                     ? supportedLanguage(manager.getApplicationLocales().get(0).getLanguage())
-                    : supportedLanguage(newConfig.getLocales().get(0).getLanguage());
+                    : "en";
             setNativeLanguage(next, false);
             webView.evaluateJavascript("window.FlagI18n && window.FlagI18n.setLanguage('" + next + "')", null);
         }

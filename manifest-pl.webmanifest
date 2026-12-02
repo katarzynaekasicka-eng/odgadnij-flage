@@ -25,8 +25,8 @@
       "purpose": "maskable"
     }
   ],
-  "name": "Odgadnij Flagę",
-  "short_name": "Odgadnij Flagę",
+  "name": "Guess the Flag",
+  "short_name": "Guess the Flag",
   "lang": "pl",
   "description": "Quiz 195 flag świata po polsku i angielsku."
 }

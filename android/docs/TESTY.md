@@ -5,7 +5,7 @@ Podstawa aktualizacji: `a412c03e21868fd205369c61d1b0234b61ee6fb8`. Zachowane fun
 ## Wykonane sprawdzenia
 
 - Kompletność i zgodność kluczy słowników PL/EN oraz 195 nazw państw w każdym języku.
-- Pierwsze uruchomienie dla `pl-PL`, `en-US` i `de-DE`, ręczny wybór i zapamiętanie języka po odświeżeniu.
+- Domyślny angielski przy pierwszym uruchomieniu dla `pl-PL`, `en-US` i `de-DE`, ręczny wybór i zapamiętanie języka po odświeżeniu.
 - Zmiana języka podczas pytania, komunikatu odpowiedzi i potwierdzenia. Porównanie całego stanu rundy: kod flagi, kolejność odpowiedzi, wynik, życia, indeks, deadline i pozostały czas nie zmieniają się.
 - Polska i angielska odmiana punktów; fallback na angielski dla brakującego polskiego klucza.
 - Punkty, ochrona przed podwójną odpowiedzią, błędna odpowiedź, timeout, utrata żyć, zamiana flagi, zakończenie, ranking i zabezpieczenie nicków przed HTML.
@@ -15,7 +15,7 @@ Podstawa aktualizacji: `a412c03e21868fd205369c61d1b0234b61ee6fb8`. Zachowane fun
 - Aktualizacja symulowanej starej instalacji webowej: rekordy, nicki, dźwięk, efekty, wybór języka i dane dziennego wyzwania pozostają bez zmian. Stara pamięć podręczna jest usuwana.
 - Testy zapakowanego HTML-a Androida: preferencja startowa przekazana przez host, komunikaty locale ograniczone do `pl`/`en`, natywne „Wstecz”, pauza 30 sekund, wznowienie i zmiana języka podczas pauzy. Brak zewnętrznych zasobów.
 - Android `assembleDebug`, `bundleRelease`, `lintRelease`: kompilacja oraz kontrola bez błędów.
-- Identyfikator release pozostaje `pl.katarzynaekasicka.odgadnijflage`; wersja 1.1.0, versionCode 2, min SDK 26, target SDK 36.
+- Identyfikator release pozostaje `pl.katarzynaekasicka.odgadnijflage`; wersja 1.1.2, versionCode 4, min SDK 26, target SDK 36.
 - Właściwa kolorowa ikona Androida jest tym samym plikiem PNG co `icon-512.png` w repozytorium. Dodano marginesy adaptacyjne i wariant monochromatyczny.
 - Projekt ZIP nie zawiera kluczy, haseł, ścieżki lokalnego SDK ani pamięci podręcznych.
 

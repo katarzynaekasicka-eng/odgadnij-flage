@@ -50,7 +50,7 @@ Przy wymuszonej przez system likwidacji procesu niezakończona rozgrywka może s
 
 ## Polski / English
 
-Oba języki i wszystkie 195 nazw państw są dołączone do aplikacji. Wybór znajduje się na ekranie startowym, w ustawieniach oraz w quizie i oknach dialogowych. Przełączenie nie zmienia aktywnej rundy. Na Androidzie 13+ natywny język aplikacji jest synchronizowany bez odtwarzania Activity; na starszych wersjach natywne okna korzystają z zapamiętanego wyboru. Nazwa w launcherze na starszym Androidzie może podążać za językiem systemu.
+Oba języki i wszystkie 195 nazw państw są dołączone do aplikacji. Wybór znajduje się na ekranie startowym, w ustawieniach oraz w quizie i oknach dialogowych. Przełączenie nie zmienia aktywnej rundy. Na Androidzie 13+ natywny język aplikacji jest synchronizowany bez odtwarzania Activity; na starszych wersjach natywne okna korzystają z zapamiętanego wyboru. Pierwsze uruchomienie domyślnie używa angielskiego niezależnie od języka telefonu. Ręczny wybór jest zapamiętywany. Nazwa pod ikoną pozostaje „Guess the Flag” również po wybraniu polskiego.
 
 Zachowano identyfikator oraz lokalne dane dotychczasowej gry. Nowa preferencja języka jest niezależna od rekordów i ustawień. Podpis aktualizacji musi być ten sam co podpis wcześniejszego APK. Testowy klucz CI jest przechowywany wyłącznie w cache GitHub Actions, nie w repozytorium ani paczce. Cache może wygasnąć: do długotrwałego wydawania i Google Play używaj własnego trwałego klucza. Dawne testowe APK z kluczem, którego już nie ma, nie mogą być zaktualizowane nowym podpisem bez dodatkowych działań. Nie usuwaj starej aplikacji z ważnymi wynikami przed wykonaniem kopii danych.
 

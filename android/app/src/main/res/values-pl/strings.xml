@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Odgadnij Flagę</string>
+    <string name="app_name">Guess the Flag</string>
     <string name="close_title">Zamknąć grę?</string>
     <string name="close_message">Zapisane wyniki pozostaną na urządzeniu.</string>
     <string name="keep_playing">Graj dalej</string>

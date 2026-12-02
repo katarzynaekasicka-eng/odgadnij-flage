@@ -89,7 +89,7 @@ jobs:
         run: |
           gh release create "android-test-${{ github.run_number }}" \
             --target "$GITHUB_SHA" --prerelease \
-            --title "Odgadnij Flagę / Guess the Flag — Android 1.1.1, PL / EN" \
+            --title "Odgadnij Flagę / Guess the Flag — Android 1.1.2, PL / EN" \
             --notes "Dwa języki: Polski i English. APK służy do testów. AAB jest NIEPODPISANY — wymaga własnego klucza wydawcy przed Google Play. ZIP gry działa offline; drugi ZIP zawiera kompletny projekt Android Studio. Ikona pochodzi z pliku użytkowniczki. Nie wykonano testu na fizycznym telefonie. Ta operacja NIE publikuje gry w Google Play." \
             dist/Odgadnij-Flage-PL-EN-test.apk dist/Odgadnij-Flage-PL-EN-UNSIGNED.aab \
             dist/Odgadnij_Flage_PL_EN.zip dist/Android-Google-Play.zip dist/INSTRUKCJA.md \

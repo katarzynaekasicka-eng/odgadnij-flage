@@ -639,8 +639,7 @@ const COUNTRY_NAMES = {
       let value; try { value = JSON.parse(raw); } catch { value = raw; }
       if (supported.has(value)) return value;
     } catch { /* Private browsing must not prevent playing. */ }
-    const primary = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
-    return primary.toLowerCase().split('-')[0] === 'pl' ? 'pl' : 'en';
+    return 'en';
   }
   let language = readLanguage();
   function t(key, params = {}) {

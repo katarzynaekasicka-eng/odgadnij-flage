@@ -10,7 +10,7 @@ async function language(p, code, scope='#quiz') { await p.locator(`${scope} [dat
 async function state(p) { return p.evaluate(()=>JSON.stringify({order:game.order,index:game.index,question:game.question,score:game.score,streak:game.streak,lives:game.lives,answered:game.answered,token:game.token,deadline:game.deadline,timeLeftMs:game.timeLeftMs,swapUsed:game.swapUsed,phase:game.phase,mode:game.mode,seed:game.seed})); }
 (async()=>{
 const browser=await chromium.launch(launch);
-for (const [locale,expected] of [['pl-PL','pl'],['en-US','en'],['de-DE','en']]) {
+for (const [locale,expected] of [['pl-PL','en'],['en-US','en'],['de-DE','en']]) {
  const c=await browser.newContext({locale});const p=await c.newPage();await p.goto(URL);await p.waitForFunction(()=>window.flagGameReady);
  assert.equal(await p.locator('html').getAttribute('lang'),expected);
  const brand=await p.locator('#brandIcon').evaluate(img=>({src:img.src,loaded:img.complete&&img.naturalWidth>0}));assert(brand.loaded);assert.equal(brand.src,await p.evaluate(()=>assets.appIcon));
@@ -60,6 +60,6 @@ await p.setViewportSize({width:320,height:640});await p.evaluate(()=>{showScreen
 await p.evaluate(()=>showScreen('home'));await p.evaluate(async()=>{await navigator.serviceWorker.ready});await p.waitForFunction(()=>!!navigator.serviceWorker.controller);await c.setOffline(true);await p.reload();await p.waitForFunction(()=>window.flagGameReady);for(const lang of ['pl','en']){await p.evaluate(l=>FlagI18n.setLanguage(l),lang);await p.click('#start');await question(p);assert(await p.locator('#flag').evaluate(i=>i.complete&&i.naturalWidth>0));assert.equal(await p.locator('.choice img').count(),0);await p.evaluate(()=>{game.token++;game.phase='idle';showScreen('home')})}
 const badFlags=await p.evaluate(async()=>{const bad=[];for(const [code,src]of Object.entries(assets.flags)){const i=new Image();i.src=src;try{await i.decode()}catch{bad.push(code)}}return bad});assert.deepEqual(badFlags,[]);await c.setOffline(false);
 assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);await c.close();
-console.log('PASS: auto-detection, persistence/migration, dictionaries/195 names, Polish plurals, live question/feedback/confirm switching with exact state preservation, scoring/lives/timeout/swap, daily challenge, ranking, share labels, layouts/large text and both languages offline');
+console.log('PASS: English default across system locales, persistence/migration, dictionaries/195 names, Polish plurals, live question/feedback/confirm switching with exact state preservation, scoring/lives/timeout/swap, daily challenge, ranking, share labels, layouts/large text and both languages offline');
 const blocked=await browser.newContext({locale:'en-US'});await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('Blocked')}}));const q=await blocked.newPage();await q.goto(URL);await q.waitForFunction(()=>window.flagGameReady);await q.locator('#home [data-language="pl"]').click();await q.click('#start');await question(q);assert.equal(await q.locator('html').getAttribute('lang'),'pl');await blocked.close();await browser.close();console.log('PASS: language switching and play with localStorage blocked');
 })().catch(error=>{console.error(error);process.exit(1)});
