@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '20261201.1';
+const VERSION = '20261202.1';
 const PREFIX = 'flag-game-i18n:' + self.registration.scope;
 const CACHE = PREFIX + ':' + VERSION;
 const FILES = ['./', './index.html', ...['neon.css', 'assets.js', 'flags.js', 'i18n.js', 'game.js'].map(file => './' + file + '?v=' + VERSION), './manifest.webmanifest', './manifest-pl.webmanifest', './manifest-en.webmanifest', './manifest.json', './icon-48.png', './icon-180.png', './icon-192.png', './icon-512.png', './maskable-512.png'];

@@ -13,6 +13,8 @@ const browser=await chromium.launch(launch);
 for (const [locale,expected] of [['pl-PL','pl'],['en-US','en'],['de-DE','en']]) {
  const c=await browser.newContext({locale});const p=await c.newPage();await p.goto(URL);await p.waitForFunction(()=>window.flagGameReady);
  assert.equal(await p.locator('html').getAttribute('lang'),expected);
+ const brand=await p.locator('#brandIcon').evaluate(img=>({src:img.src,loaded:img.complete&&img.naturalWidth>0}));assert(brand.loaded);assert.equal(brand.src,await p.evaluate(()=>assets.appIcon));
+ await p.locator('#home [data-language="'+(expected==='pl'?'en':'pl')+'"]').click();assert.equal(await p.locator('#brandIcon').getAttribute('src'),brand.src);assert(await p.locator('#brandHero').isVisible());await p.locator('#home [data-language="'+expected+'"]').click();
  assert.equal(await p.locator('#startLabel').innerText(),expected==='pl'?'Rozpocznij grę':'Start game');await c.close();
 }
 const c=await browser.newContext({locale:'en-GB',viewport:{width:390,height:844},isMobile:true,hasTouch:true});
