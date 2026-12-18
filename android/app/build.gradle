@@ -12,12 +12,14 @@ android {
     namespace 'pl.katarzynaekasicka.odgadnijflage'
     compileSdk 36
     buildFeatures { buildConfig true }
+    // Both native dialog languages must remain available when switching offline.
+    bundle { language { enableSplit = false } }
     defaultConfig {
         applicationId 'pl.katarzynaekasicka.odgadnijflage'
         minSdk 26
         targetSdk 36
-        versionCode 4
-        versionName '1.1.2'
+        versionCode 5
+        versionName '1.1.3'
         resConfigs 'pl', 'en'
     }
     signingConfigs {

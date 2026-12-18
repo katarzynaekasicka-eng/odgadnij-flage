@@ -15,9 +15,11 @@ Podstawa aktualizacji: `a412c03e21868fd205369c61d1b0234b61ee6fb8`. Zachowane fun
 - Aktualizacja symulowanej starej instalacji webowej: rekordy, nicki, dźwięk, efekty, wybór języka i dane dziennego wyzwania pozostają bez zmian. Stara pamięć podręczna jest usuwana.
 - Testy zapakowanego HTML-a Androida: preferencja startowa przekazana przez host, komunikaty locale ograniczone do `pl`/`en`, natywne „Wstecz”, pauza 30 sekund, wznowienie i zmiana języka podczas pauzy. Brak zewnętrznych zasobów.
 - Android `assembleDebug`, `bundleRelease`, `lintRelease`: kompilacja oraz kontrola bez błędów.
-- Identyfikator release pozostaje `pl.katarzynaekasicka.odgadnijflage`; wersja 1.1.2, versionCode 4, min SDK 26, target SDK 36.
+- Identyfikator release pozostaje `pl.katarzynaekasicka.odgadnijflage`; wersja 1.1.3, versionCode 5, min SDK 26, target SDK 36.
 - Właściwa kolorowa ikona Androida jest tym samym plikiem PNG co `icon-512.png` w repozytorium. Dodano marginesy adaptacyjne i wariant monochromatyczny.
 - Projekt ZIP nie zawiera kluczy, haseł, ścieżki lokalnego SDK ani pamięci podręcznych.
+
+- Wyłączono dzielenie AAB według języka, aby obie wersje natywnych komunikatów były zawsze dostępne offline po instalacji ze sklepu.
 
 ## Granice weryfikacji
 
